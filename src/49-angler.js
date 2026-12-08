@@ -208,7 +208,7 @@ const ANGLER = (() => {
   A.airOf = (lev) => clamp(0.36 * Math.cbrt(Math.max(1, lev || 1)), 0.36, 1.15);
   const floatR = (lev) => FLOAT_R * clamp(Math.pow(Math.max(1, lev || 3) / 3, 0.2), 0.8, 1.6);      /* (0.56 at 1×, 0.7 at the 3× the dial rests at, 1.07 at 25×, and no bigger than 1.12 on a market that gives a hundred) */
   A.pulse = 0; A.puffs = 0; A.fr = FLOAT_R;
-  A.pump = (up) => { const t = performance.now(); A.pulse = up ? 1 : 0.45; if (up && t - (A.puffAt || 0) > 160) { A.puffAt = t; A.puffs = 1; }      /* (one puff a breath, and no more than six a second: a dial dragged from end to end is not a fog over the float) */ if (typeof VERBS !== 'undefined' && VERBS.lineStroke) VERBS.lineStroke(!!up); };
+  A.pump = (up) => { const t = performance.now(); A.pulse = up ? 1 : 0.45; if (up && t - (A.puffAt || 0) > 160) { A.puffAt = t; A.puffs = 1; }      /* (one puff a breath, and no more than six a second: a dial dragged from end to end is not a fog over the float) */ if (LOOM) A.dart = { t: 0, up: !!up, fresh: true };      /* (HE COMES AT YOU, below: every stop is a stroke of his too) */ if (typeof VERBS !== 'undefined' && VERBS.lineStroke) VERBS.lineStroke(!!up); };
   A.preview = (side, lev, bait) => { A.ghost = side && A.m ? LINE.cast(A.real ? { ...A.m, fee: PHX.rate(A.m) } : A.m, side, lev, Math.max(bait, 1e-6), 0) : null; if (A.ghost && !A.real) wanted(A.ghost, A.m.mark);
     /* (real money: Phoenix trades whole steps of a market's size, a hundredth of a SOL, and the office rounds an order down to them. So does the line the desk shows: on a small
        bait that alone moves the liquidation price by percents, found with the first real desk on 4 Dec 2026. A bait too small for one step is no order) */
@@ -338,7 +338,7 @@ const ANGLER = (() => {
   const hlOf = (cls) => { const el = document.createElement('i'); el.className = 'anghl ' + cls; el.setAttribute('aria-hidden', 'true'); document.getElementById('tags').appendChild(el); return { el, on: false, k: '' }; };
   const rule = (h, x0, x1, y, on) => { on = !!on && x1 - x0 > 3; if (on) { const k = x0.toFixed(1) + '|' + x1.toFixed(1) + '|' + y.toFixed(1); if (k !== h.k) { h.k = k; h.el.style.translate = `${x0.toFixed(1)}px ${(y - 0.75).toFixed(1)}px`; h.el.style.width = (x1 - x0).toFixed(1) + 'px'; } } if (on !== h.on) { h.on = on; h.el.classList.toggle('on', on); } };
   /* ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-     NOT PUBLISHED HERE (103 lines of the studio's file): the line drawn as a ribbon, the minnows and the gold flecks of funding (out of your balloon when your side pays, into it when it is paid: m.fund against p.side), the safety net and its rope, and the assembly of the scene.
+     NOT PUBLISHED HERE (117 lines of the studio's file): the line drawn as a ribbon, the minnows and the gold flecks of funding (out of your balloon when your side pays, into it when it is paid: m.fund against p.side), the safety net and its rope, and the assembly of the scene.
      How it is modelled, posed, eased and drawn is the studio's own engine, which stays private.
      ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   // ── boot, once for each sea the page is on: the lines saved on a sea of this kind are hung again; else the flag may cast one (?perps=SOL-long-10-100: market, side, leverage, bait) ──
@@ -400,7 +400,7 @@ const ANGLER = (() => {
   A.where = { COL, SHARK_Z, NEAR_Z, RULER_Z }; A.see = { knotY: 0, coinY: 0, crabY: 0, sharkX: 0, sharkY: 0 };      /* (where each part was set this frame, for test/line-dock.js: every one must stand on its rung) */
 
   /* ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-     NOT PUBLISHED HERE (214 lines of the studio's file): the per-frame picture (A.update). Each frame it reads the line's figures from the rules (src/17-line.js) and sets the scene from them: your height from LINE.height (what CLOSE would hand back over what went in), the water line at break-even, the shark at LINE.shark (the liquidation price) with his mood from LINE.away, the gold coin at your take profit and the net at your stop, the ruler's rungs as prices, every tag's words and its place on the glass, and which ending plays when the rules say the line is over.
+     NOT PUBLISHED HERE (234 lines of the studio's file): the per-frame picture (A.update). Each frame it reads the line's figures from the rules (src/17-line.js) and sets the scene from them: your height from LINE.height (what CLOSE would hand back over what went in), the water line at break-even, the shark at LINE.shark (the liquidation price) with his mood from LINE.away, the gold coin at your take profit and the net at your stop, the ruler's rungs as prices, every tag's words and its place on the glass, and which ending plays when the rules say the line is over.
      How it is modelled, posed, eased and drawn is the studio's own engine, which stays private.
      ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   return A;
